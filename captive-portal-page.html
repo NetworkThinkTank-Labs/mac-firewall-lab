@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Network — Accept Terms</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      color: #f8fafc;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .notice {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #93c5fd;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .notice strong {
+      color: #bfdbfe;
+    }
+
+    .terms {
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      max-height: 150px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .terms::-webkit-scrollbar { width: 4px; }
+    .terms::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #3b82f6;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row label {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.85rem;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button[type="submit"]:hover { background: #2563eb; }
+    button[type="submit"]:disabled {
+      background: #1e3a5f;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🔒</div>
+    <h1>Lab Network Portal</h1>
+    <p class="subtitle">Authenticate before accessing the internet</p>
+
+    <div class="notice">
+      <strong>⚠ Monitored Network</strong><br>
+      All traffic on this network is logged and monitored.
+      This is a controlled lab environment. Unauthorized use is prohibited.
+    </div>
+
+    <!--
+      pfSense captive portal variables:
+        $PORTAL_ACTION$   → form submission URL
+        $PORTAL_REDIRURL$ → where to redirect after auth
+        $PORTAL_ZONE$     → zone name
+    -->
+    <form method="post" action="$PORTAL_ACTION$" id="portalForm">
+      <input type="hidden" name="redirurl" value="$PORTAL_REDIRURL$">
+      <input type="hidden" name="zone" value="$PORTAL_ZONE$">
+      <input type="hidden" name="accept" value="yes">
+
+      <div class="terms">
+        <strong>Terms of Use</strong><br><br>
+        By connecting to this network you agree that:<br>
+        1. This network is for authorized users only.<br>
+        2. All traffic may be logged, captured, and inspected.<br>
+        3. You will not use this network for illegal activities.<br>
+        4. You understand this is a security research lab environment.<br>
+        5. The network administrator may disconnect you at any time.<br>
+        6. No expectation of privacy exists on this network.<br>
+        7. MAC addresses, IP addresses, and traffic patterns are recorded.<br>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="acceptTerms" onchange="toggleButton(this)">
+        <label for="acceptTerms">
+          I have read and accept the terms of use for this network.
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>
+        Connect to Network
+      </button>
+    </form>
+
+    <p class="footer">
+      Powered by pfSense Captive Portal &nbsp;|&nbsp; Lab Environment
+    </p>
+  </div>
+
+  <script>
+    function toggleButton(checkbox) {
+      document.getElementById('submitBtn').disabled = !checkbox.checked;
+    }
+  </script>
+</body>
+</html>
